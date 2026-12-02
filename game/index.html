@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TERMINUS — the last-letter railway</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="masthead">
+    <div class="brand">
+      <h1>TERMINUS</h1>
+      <p class="tagline">the last-letter railway · a word-chain game</p>
+    </div>
+    <div class="best-box">
+      <span class="label">BEST</span>
+      <span class="value" id="hud-best">0</span>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Scoreboard">
+    <div class="stat"><span class="label">SCORE</span><span class="value" id="hud-score">0</span></div>
+    <div class="stat"><span class="label">CARRIAGES</span><span class="value" id="hud-carriages">0 / 12</span></div>
+    <div class="stat pressure-stat">
+      <span class="label">BOILER PRESSURE <span id="hud-pressure-num">100%</span></span>
+      <div class="pressure-track"><div id="hud-pressure-bar"></div></div>
+    </div>
+    <div class="stat"><span class="label">CARGO COMBO</span><span class="value" id="hud-combo">×0</span></div>
+    <div class="stat"><span class="label">WORDS</span><span class="value" id="hud-words">0</span></div>
+  </section>
+
+  <p id="rules-strip">Chain words: each starts with the <b>last letter</b> of the word before it · hold the <b>cargo letter</b> for +25 · words shovel coal — dawdle and the boiler runs dry.</p>
+
+  <section id="track-wrap" aria-label="The train">
+    <div id="event-banner" aria-live="polite"></div>
+    <div id="track">
+      <div id="engine" title="The engine — your next word starts with this letter">
+        <span class="engine-label">NEXT</span>
+        <span class="engine-letter" id="engine-letter">T</span>
+        <span class="engine-label">LETTER</span>
+      </div>
+      <div id="train"></div>
+    </div>
+    <div id="rails"></div>
+  </section>
+
+  <section id="input-row" aria-label="Your word">
+    <div id="prompt">
+      <span>START WITH <b id="prompt-letter">T</b></span>
+      <span class="cargo-prompt">CARGO <b id="prompt-cargo">O</b> PAYS +25</span>
+    </div>
+    <div id="word-tiles" aria-label="Word you are typing"></div>
+    <button id="btn-enter" type="button">COUPLE (ENTER)</button>
+  </section>
+  <p id="message" role="status"></p>
+
+  <section id="keyboard" aria-label="On-screen keyboard"></section>
+
+  <section id="controls">
+    <button id="btn-shunt" type="button">SHUNT −15 PRESSURE</button>
+    <button id="btn-howto" type="button">HOW TO PLAY</button>
+    <button id="btn-sound" type="button">SOUND ON</button>
+    <button id="btn-new" type="button">NEW TRAIN</button>
+  </section>
+
+  <footer id="foot">TERMINUS · every word you choose picks the next letter · 12 carriages to the terminus</footer>
+</div>
+
+<div id="overlay" hidden>
+  <div id="panel">
+    <div id="howto-panel">
+      <h2>TERMINUS</h2>
+      <p class="panel-tag">the last-letter railway</p>
+      <h3>HOW TO PLAY</h3>
+      <ol>
+        <li><b>The engine shows a letter.</b> Type a word that starts with it, press <b>ENTER</b> — it couples to the train.</li>
+        <li><b>Chain it:</b> each new word must start with the <b>last letter</b> of the word before it. Couple all <b>12 carriages</b> to arrive at the terminus.</li>
+        <li><b>Cargo:</b> every carriage carries a <b>cargo letter</b>. A word holding it pays <b>+25</b>, and each cargo hit in a row pays <b>+5 more</b>.</li>
+        <li><b>Boiler:</b> pressure leaks every second. Words shovel coal back in — quick words keep the train alive. Stuck on a letter? <b>SHUNT</b> (−15 pressure) deals a fresh one.</li>
+      </ol>
+      <p class="twist"><b>The twist:</b> you never guess a hidden word — you <i>choose</i> every word, and every word chooses the next letter. End on E and the road is easy; end on X and you ride the edge.</p>
+      <p class="controls-line"><b>Controls:</b> type letters · ENTER couples · BACKSPACE fixes · click the on-screen keys · SHUNT swaps the letter · R restarts at the end.</p>
+      <button id="btn-start" type="button">START THE TRAIN</button>
+    </div>
+    <div id="end-panel" hidden>
+      <h2 id="end-title">ARRIVED AT TERMINUS</h2>
+      <p id="end-sub" class="panel-tag">all twelve carriages coupled</p>
+      <div id="final-score"><span class="label">FINAL SCORE</span><span class="value" id="end-score">0</span></div>
+      <p id="new-best" hidden>- NEW BEST -</p>
+      <div id="end-stats"></div>
+      <button id="btn-again" type="button">PLAY AGAIN</button>
+      <p class="controls-line">press R to run it back</p>
+    </div>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

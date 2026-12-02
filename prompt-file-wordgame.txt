@@ -1,0 +1,12 @@
+文字游戏赛 Muse 路提交全流程（make.fun，奖金池 $100、只奖前 10 名，投稿截止 2026-12-06 15:00 EST，下一轮盲评 2026-12-03 22:46 EST——那之前交进去才能进第 1 轮）：把已建成的 Muse 路游戏提交上去。不要碰其他路。
+
+现状：
+- 生产会话已完成：agent_id 4b0d89aa-3fd7-4365-8482-81d5e0076b5a（零上下文独立子会话）。成果 TERMINUS（末字母链式铁路文字游戏）在 ~/workspace/bounty/word-game-20261202/：game/（13 个源码文件，92 KiB）、screenshots/ 4 张、main.ts／serve.ts／vendor／LICENSE（starter 原样）、DESIGN.md、DELIVERY-MUSE.md。craft_linter PASS；kit check 4 passed、唯一 FAIL 是 transcripts_present（需 bundle，由你处理）。starter 是 Block Dodger（躲落块街机），根本不是文字游戏——生产会话只拷了脚手架、game/ 从零自建，这点已处理。
+- 比赛 kit 在同目录 u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01-kit/（kit.json、RULES.txt、competition.yaml、cli/makefun.mjs）。竞赛 slug：u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01。派单文件 dispatch-MUSE.md 在同目录（rules_verbatim 已验 VERBATIM_OK）。
+- 提交仓：新建 GitHub 仓（用 blvesky 号，github.com/blvesky/word-game-20261202 之类的新仓名，别复用其他赛的仓）。makefun init 需钱包签名：keypair 在 ~/workspace/tools/makefun/makefun-keypair.json（600 权限）。git commit 须带 -c user.name=builder -c user.email=builder@local。
+- 生产会话是 Muse 子会话（非 Codex），记录在运行时会话索引里。bundle 时用 --session-id 4b0d89aa-3fd7-4365-8482-81d5e0076b5a 锁定只带这个会话（不要把主会话或其他会话拖进来）；先确认 bundle 日志里只含这一个会话再正式打。参照 best-racing 刚走通的路（仓 github.com/blvesky/best-racing-20261202，sid 01a2388b-db21-7215-809c-2b4dfed76d40，bundle transcripts-racing-muse2.tar.gz，check 15 passed 0 failed）。
+- 流程：建仓 → kit init（信标根提交只含 .makefun/freshness.json）→ 把参赛文件进仓提交并推远端 → bundle → kit check（须 0 failed；transcripts_present 这一项要过）→ safe_submit.py（~/workspace/tools/safe_submit.py，--dir 本单目录，--target 指向 game/index.html 或主入口，--competition u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01，--kit-log 传 check 日志，--kit-exit 0；REDTEAM/DUEL 证据按 SUBMIT-GATE 补最小必需项，不要跳过门禁硬交）→ 提交（注意：safe_submit 的 --exec-submit 用 --source 时若撞 freshness 预检，改走 makefun submit --repo-url；本单仓是新 init 的、根提交就是信标，--source 路径应能过）→ 交完立刻查榜（盲评赛，首轮 12-03 22:46 EST 截止后才出分，现在无名次——查榜后如实报「已进第 1 轮、22:46 后出分」）→ 回填 ~/workspace/bounty/REVIEW-LEDGER.md 新行。
+- 生产会话留的开发服务可能仍在跑，重新 serve 前先关掉它。
+- 不要动 tiny-spreadsheet / best-racing 的任何东西。
+
+回报：提交结果（sid、commit、bundle 文件、check 日志关键行、safe_submit 回执、榜单状态、台账行号）。若某步卡住，报卡点与已试过的路，不要硬顶。
