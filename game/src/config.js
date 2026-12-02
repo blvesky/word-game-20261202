@@ -25,7 +25,6 @@ export const SHUNT_COST = 15;
 // bonus, and consecutive cargo hits stack +5 each time.
 export const CARGO_BONUS = 25;
 export const CARGO_STREAK_STEP = 5;
-export const MAX_COMBO = 5;
 
 // Letters the boiler will hand you as a starting letter or a cargo letter:
 // common letters only, so the chain is always playable by hand.
